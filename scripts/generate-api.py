@@ -1749,7 +1749,10 @@ class Generator:
     def write(self):
         written = []
         for (pkg, rel), lines in self.files.items():
-            path = PKG_DIR / pkg / f"{file_name(pkg, rel)}"
+            # The pseudo-package `root` maps to the bare `…ktjs.monaco` package, so its files belong
+            # directly in PKG_DIR; putting them in a `root/` directory would contradict the package line.
+            directory = PKG_DIR if pkg == "root" else PKG_DIR / pkg
+            path = directory / f"{file_name(pkg, rel)}"
             # Only the module-binding file carries a file-level annotation; it has to sit between the
             # header comment and the package declaration.
             file_annotation = f'@file:JsModule("{NPM_PACKAGE}")\n' if rel == "module" else ""
