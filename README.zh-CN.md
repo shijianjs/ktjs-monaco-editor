@@ -108,7 +108,7 @@ chunk——`demo/webpack.config.d/monaco-worker.js` 演示怎么产出它，`Mon
 ./gradlew kotlinUpgradePackageLock
 ```
 
-`docs` 也是一个 Kotlin/JS 模块。三个 ktjs-docusaurus 版本都在 `gradle.properties` 里——wrapper klib、
+`docs` 也是一个 Kotlin/JS 模块。三个 ktjs-docusaurus 版本都在 `gradle/libs.versions.toml` 里——wrapper klib、
 Gradle 插件、落地页用到的工具箱——因为那几个模块各有自己的修订号；写 SNAPSHOT 时从 `mavenLocal` 解析。
 工具箱的浏览器 bundle 不是 Maven 产物，而是 klib 里的资源，由 `extractKitBundle` 拷到站点的
 `static/ktjs-client/`。
