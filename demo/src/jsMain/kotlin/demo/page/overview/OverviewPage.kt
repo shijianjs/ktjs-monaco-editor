@@ -12,7 +12,7 @@ import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.Blocks.anchor
 import io.github.shijianjs.ktjs.demo.page.Blocks.codeText
 import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
-import io.github.shijianjs.ktjs.demo.page.Blocks.row
+import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.element.unaryPlus
@@ -44,7 +44,7 @@ internal class OverviewPage : DemoPage() {
         texts.bind(worker.heading, { it.workerHeading })
         worker.body.append(
             texts.bind(paragraph(), { it.workerBody }),
-            row(codeText("Monaco.environment = unsafeJso<Environment> { getWorkerUrl = { _, _ -> \"editor.worker.js\" } }")),
+            Row.NAME { add(codeText("Monaco.environment = unsafeJso<Environment> { getWorkerUrl = { _, _ -> \"editor.worker.js\" } }")) },
         )
 
         val next = SectionBlock.NAME { show() }
