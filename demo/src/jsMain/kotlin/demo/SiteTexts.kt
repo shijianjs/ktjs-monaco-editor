@@ -1,9 +1,8 @@
 package demo
 
-import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.SiteTexts
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
 
 /**
  * Every string the layout and the navigation show, in English.
@@ -12,6 +11,7 @@ import io.github.shijianjs.ktjs.demo.i18n.texts
  * plus one in `LanguageState.languages`, and no existing string is touched.
  */
 private val englishSite: SiteTexts = SiteTexts(
+    i18nLang = Langs.EN,
     siteTitle = "ktjs-monaco-editor",
     langLabel = "English",
     languageLabel = "Language",
@@ -34,6 +34,7 @@ private val englishSite: SiteTexts = SiteTexts(
 )
 
 private val chineseSite: SiteTexts = SiteTexts(
+    i18nLang = Langs.ZH_HANS,
     siteTitle = "ktjs-monaco-editor",
     langLabel = "中文",
     languageLabel = "语言",
@@ -56,7 +57,4 @@ private val chineseSite: SiteTexts = SiteTexts(
 )
 
 /** The layout's strings, one entry per registered language. */
-val siteTexts: Translations<SiteTexts> = texts(
-    Langs.EN to englishSite,
-    Langs.ZH_HANS to chineseSite,
-)
+val siteTexts: Translations<SiteTexts> = Translations(englishSite, chineseSite)

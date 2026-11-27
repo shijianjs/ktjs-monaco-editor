@@ -3,15 +3,12 @@ package demo.page.playground
 import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.Grid
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
-import web.dom.TagName
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.style.Palette
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
+import io.github.shijianjs.ktjs.dom.i18n.invoke
 import io.github.shijianjs.ktjs.monaco.MarkerSeveritys
 import io.github.shijianjs.ktjs.monaco.Monaco
 import io.github.shijianjs.ktjs.monaco.editor.IIdentifiedSingleEditOperation
@@ -30,6 +27,7 @@ import web.cssom.LineStyle
 import web.cssom.Overflow
 import web.cssom.pct
 import web.cssom.px
+import web.dom.TagName
 import web.dom.clickEvent
 import web.dom.document
 import web.events.addHandler
@@ -46,11 +44,7 @@ import web.html.HtmlTagName
  */
 internal class PlaygroundPage : DemoPage() {
 
-    private val texts = Binder(playgroundTexts)
-
     /** The strings the calls read when they run; kept in step with the language switch. */
-    private var current: PlaygroundTexts = playgroundEnglish
-
     /** The editor, filled in once the host element is mounted. */
     private var editor: IStandaloneCodeEditor? = null
 
@@ -73,7 +67,7 @@ internal class PlaygroundPage : DemoPage() {
 
     private val output: CodeBlock = CodeBlock.NAME().apply {
         setAttribute("data-output", "")
-        textContent = current.emptyOutput
+        textContent = playgroundTexts.current.emptyOutput
     }
 
     private val call: CodeBlock = CodeBlock.NAME().apply { setAttribute("data-call", "") }
@@ -221,10 +215,10 @@ internal class PlaygroundPage : DemoPage() {
     init {
         // The two columns carry their own headings, so the section block stays title-less.
         val section = SectionBlock.NAME { show() }
-        val editorHeading = HtmlTagName.h2 { textContent = current.editorHeading }
-        val controlsHeading = HtmlTagName.h2 { textContent = current.controlsHeading }
-        val outputHeading = HtmlTagName.h2 { textContent = current.outputHeading }
-        val callHeading = HtmlTagName.h2 { textContent = current.callHeading }
+        val editorHeading = HtmlTagName.h2 { textContent = playgroundTexts.current.editorHeading }
+        val controlsHeading = HtmlTagName.h2 { textContent = playgroundTexts.current.controlsHeading }
+        val outputHeading = HtmlTagName.h2 { textContent = playgroundTexts.current.outputHeading }
+        val callHeading = HtmlTagName.h2 { textContent = playgroundTexts.current.callHeading }
 
         val left = HtmlTagName.div { append(editorHeading, editorHost) }
         val right = HtmlTagName.div {
@@ -244,12 +238,20 @@ internal class PlaygroundPage : DemoPage() {
         buttons.forEachIndexed { index, button ->
             button.clickEvent.addHandler {
                 val call = calls[index]
-                output.textContent = call.run(current)
+                output.textContent = call.run(playgroundTexts.current)
                 this.call.textContent = call.snippet
             }
         }
 
         createOnceMounted()
+        playgroundTexts {
+            val copy = it
+            setTitle(copy.title)
+            setSummary(copy.summary)
+            buttons.forEachIndexed { index, button -> button.textContent = calls[index].label(playgroundTexts.current) }
+            output.textContent = copy.emptyOutput
+            call.textContent = ""
+        }
     }
 
     /** Creates the editor as soon as the host is in the document; see the class comment. */
@@ -299,16 +301,6 @@ internal class PlaygroundPage : DemoPage() {
         addSheet(CSSStyleSheet().apply { replaceSync(css.toString()) })
     }
 
-    override fun applyTranslation(lang: Lang) {
-        current = playgroundTexts[lang]
-        setTitle(current.title)
-        setSummary(current.summary)
-        texts.apply(lang)
-        buttons.forEachIndexed { index, button -> button.textContent = calls[index].label(current) }
-        output.textContent = current.emptyOutput
-        call.textContent = ""
-    }
-
     /** One wrapper call: its label, the Kotlin source shown under the result, and the call itself. */
     private class Call(
         val label: (PlaygroundTexts) -> String,
@@ -327,6 +319,7 @@ internal class PlaygroundPage : DemoPage() {
         """.trimIndent()
 
         private val playgroundEnglish: PlaygroundTexts = PlaygroundTexts(
+            i18nLang = Langs.EN,
             title = "Playground",
             summary = "One editor, one wrapper call per button, and the Kotlin that ran underneath — the " +
                 "editor is created once, so switching language or theme never drops the model.",
@@ -354,6 +347,7 @@ internal class PlaygroundPage : DemoPage() {
             nowEditing = "the model now uses language",
         )
         private val playgroundChinese: PlaygroundTexts = PlaygroundTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "演练场",
             summary = "一个编辑器，每个按钮一次封装调用，下面是被执行的那段 Kotlin——编辑器只建一次，切换语言" +
                 "或主题都不会丢掉模型。",
@@ -380,9 +374,6 @@ internal class PlaygroundPage : DemoPage() {
             highlightedLine = "第 3 行已高亮",
             nowEditing = "模型现在的语言是",
         )
-        private val playgroundTexts: Translations<PlaygroundTexts> = texts(
-            Langs.EN to playgroundEnglish,
-            Langs.ZH_HANS to playgroundChinese,
-        )
+        private val playgroundTexts: Translations<PlaygroundTexts> = Translations(playgroundEnglish, playgroundChinese)
     }
 }
