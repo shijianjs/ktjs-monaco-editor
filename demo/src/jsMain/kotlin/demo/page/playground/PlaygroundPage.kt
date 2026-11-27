@@ -55,7 +55,7 @@ internal class PlaygroundPage : DemoPage() {
     private var languageIndex = 0
 
     private val editorHost: HTMLElement = HtmlTagName.div {
-        setAttribute("data-editor", "")
+        dataset["editor"] = ""
         inlineStyle.apply {
             width = 100.pct
             height = 520.px
@@ -66,11 +66,11 @@ internal class PlaygroundPage : DemoPage() {
     }
 
     private val output: CodeBlock = CodeBlock.NAME().apply {
-        setAttribute("data-output", "")
+        dataset["output"] = ""
         textContent = playgroundTexts.current.emptyOutput
     }
 
-    private val call: CodeBlock = CodeBlock.NAME().apply { setAttribute("data-call", "") }
+    private val call: CodeBlock = CodeBlock.NAME().apply { dataset["call"] = "" }
 
     /**
      * Every wrapper call the page offers, in the order its button is created.
