@@ -33,6 +33,9 @@ import web.dom.document
 import web.events.addHandler
 import web.html.HTMLElement
 import web.html.HtmlTagName
+import demo.dataCallAttr
+import demo.dataEditorAttr
+import demo.dataOutputAttr
 
 /**
  * The playground page: the editor on the left, one button per wrapper call on the right.
@@ -55,7 +58,7 @@ internal class PlaygroundPage : DemoPage() {
     private var languageIndex = 0
 
     private val editorHost: HTMLElement = HtmlTagName.div {
-        dataset["editor"] = ""
+        dataEditorAttr.value = true
         inlineStyle.apply {
             width = 100.pct
             height = 520.px
@@ -66,11 +69,11 @@ internal class PlaygroundPage : DemoPage() {
     }
 
     private val output: CodeBlock = CodeBlock.NAME().apply {
-        dataset["output"] = ""
+        dataOutputAttr.value = true
         textContent = playgroundTexts.current.emptyOutput
     }
 
-    private val call: CodeBlock = CodeBlock.NAME().apply { dataset["call"] = "" }
+    private val call: CodeBlock = CodeBlock.NAME().apply { dataCallAttr.value = true }
 
     /**
      * Every wrapper call the page offers, in the order its button is created.
