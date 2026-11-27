@@ -17,8 +17,8 @@ import io.github.shijianjs.ktjs.monaco.editor.IModelDecorationOptions
 import io.github.shijianjs.ktjs.monaco.editor.IModelDeltaDecoration
 import io.github.shijianjs.ktjs.monaco.editor.IStandaloneCodeEditor
 import io.github.shijianjs.ktjs.monaco.editor.IStandaloneEditorConstructionOptions
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.button.ButtonElement
-import io.github.shijianjs.ktjs.vaadin.button.createButton
 import js.objects.unsafeJso
 import web.animations.requestAnimationFrame
 import web.cssom.Border
@@ -210,7 +210,7 @@ internal class PlaygroundPage : DemoPage() {
         },
     )
 
-    private val buttons: List<ButtonElement> = calls.map { createButton() }
+    private val buttons: List<ButtonElement> = calls.map { VaadinTagName.button() }
 
     init {
         // The two columns carry their own headings, so the section block stays title-less.
