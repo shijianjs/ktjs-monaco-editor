@@ -16,6 +16,6 @@
   },
   "dependencies": {
     "@docusaurus/theme-mermaid": "3.10.2",
-    "monaco-editor": "0.57.0"
+    "monaco-editor": "0.58.0"
   }
 }
