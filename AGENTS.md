@@ -183,12 +183,14 @@ Gradle 9 / JDK 25。升级时注意 2.0 的插件 ID 是 `dev.detekt`，规则�
   声明要一份吃下所有形态，靠参数类型（`Any?`）透传。
 - ESM-only 的 Node 包（`exports` 里没有 `require`/`default` 条件）要导入具体子路径，例如
   `@scope/package/lib/index.js`，不要写包名；子路径对 CommonJS 与 ESM 链接都可用。
-- 浏览器测试**在本模块用 Karma + `useChromeHeadless()`**，这是为 monaco 量过的选择：测试 bundle 必须能
-  读到模块目录的 `webpack.config.d`（monaco 的 CSS 规则在那里），而 Kotlin 2.4.21 的
-  `WebpackBundleKotlinJsTests` 构造 config 时不传 `configDirectory`（`KotlinKarma` 传），所以 Playwright
-  跑的测试 bundle 永远看不到那些规则，会在 monaco 的 `import "./x.css"` 上失败。不要新增
-  `testTask { usePlaywright { ... } }`；Playwright 只用于 demo 的端到端套件（它读生产 bundle，不需要自己
-  的 bundle）。
+- 浏览器测试**目前在本模块禁用**（`tasks.named("jsBrowserTest") { enabled = false }`）。历史上这里用
+  Karma + `useChromeHeadless()`，因为测试 bundle 必须读到模块目录的 `webpack.config.d`（monaco 的 CSS
+  规则在那里），而 Kotlin 的 `WebpackBundleKotlinJsTests` 构造 config 时不传 `configDirectory`
+  （`KotlinKarma` 传），Playwright 跑的测试 bundle 永远看不到那些规则，会在 `import "./x.css"` 上失败。
+  Kotlin 2.5.0 仍是这个行为；同时 npm 11 装不上 `github:Kotlin/karma` 的 git 依赖
+  （`--allow-scripts is not allowed in project-scoped installs`），Karma 这条退路也断了。等 Kotlin 把
+  `configDirectory` 传给测试 bundle（或 npm 修好 git 依赖准备）再恢复；在那之前 monaco 的真实验证靠 demo
+  的 Playwright e2e（它读生产 bundle，不需要自己的 bundle）。
 - Playwright 默认从官方 CDN（`cdn.playwright.dev`）下载 Chrome / FFmpeg，国内经常 0 速度。本机可把下载源
   指到国内镜像：设环境变量 `PLAYWRIGHT_DOWNLOAD_HOST=https://npmmirror.com/mirrors/playwright/`
   （**就用这个地址**；`https://cdn.npmmirror.com/binaries/playwright` 看似可用、实测会直接报错，别用）。
@@ -564,7 +566,7 @@ klibs.io 从 Maven Central 与 GitHub 自动抓取，无需提交元数据文件
   `<ktjs-demo-layout id="demo">`，`demo/Main.kt` 设 `Monaco.environment`、定义标签并挂 `LayoutConfig`；
   菜单在 `demo/SiteMenu.kt`，外壳文案在 `demo/SiteTexts.kt`，页面在 `demo/page/<分组>/`，每页一个
   `Translations` + `Binder`。
-- **demo 的 JS 编译目标必须是 ES2015**：外壳是自定义元素，ES5 下 Kotlin 生成
+- **demo 的 JS 编译目标必须是 ES2020**：外壳是自定义元素，ES5 下 Kotlin 生成
   `function X() { HTMLElement.call(this) }`，而 DOM 构造函数只能 `new`，标签永远不升级、页面白屏。
 - **monaco 的 CSS 必须搬进页面自己的 shadow 树**：它的样式由 `style-loader` 注入 `document.head`，
   而 document 上的样式进不了 shadow root，页面就在 shadow 树里。不搬的话编辑器退化成「一个白框 +
