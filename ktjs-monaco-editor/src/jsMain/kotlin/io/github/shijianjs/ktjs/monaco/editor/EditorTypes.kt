@@ -2199,6 +2199,11 @@ external interface IEditorOptions {
      */
     var hover: IEditorHoverOptions?
     /**
+     * Controls which remote images Markdown rendered by the editor may load,
+     * for example in hovers, suggestion details and parameter hints.
+     */
+    var markdownImages: IEditorMarkdownImagesOptions?
+    /**
      * Enable detecting links and making them clickable.
      * Defaults to true.
      */
@@ -2259,7 +2264,7 @@ external interface IEditorOptions {
      */
     var multiCursorMergeOverlapping: Boolean?
     /**
-     * Configure the behaviour when pasting a text with the line count equal to the cursor count.
+     * Configure the behaviour when pasting text with a line count equal to the cursor count or when pasting column selections into a single cursor.
      * Defaults to 'spread'.
      */
     var multiCursorPaste: multiCursorPaste?
@@ -2440,6 +2445,11 @@ external interface IEditorOptions {
      */
     var selectionHighlightMaxLength: Double?
     /**
+     * Controls how occurrences of selected text are matched for occurrence selection and highlighting.
+     * Defaults to 'findOptions', which uses the Find widget's match case and whole word settings.
+     */
+    var selectedTextMatchMode: selectedTextMatchMode?
+    /**
      * Enable semantic occurrences highlight.
      * Defaults to 'singleFile'.
      * 'off' disables occurrence highlighting
@@ -2454,6 +2464,11 @@ external interface IEditorOptions {
      * Maximum value is 2000
      */
     var occurrencesHighlightDelay: Double?
+    /**
+     * Merge single-document highlights from all matching providers.
+     * Defaults to false.
+     */
+    var occurrencesHighlightFromAllProviders: Boolean?
     /**
      * Show code lens
      * Defaults to true.
@@ -2899,6 +2914,19 @@ external interface IEditorHoverOptions {
      * Defaults to true.
      */
     var showLongLineWarning: Boolean?
+}
+
+/**
+ * Configuration options for images in Markdown rendered by the editor
+ */
+external interface IEditorMarkdownImagesOptions {
+    /**
+     * Origins from which remote images may be loaded, for example `['https://img.shields.io']`,
+     * or `true` to allow images from all origins. An origin consists of scheme, host and port.
+     * `data:` images are always allowed.
+     * Defaults to `true`, except in the standalone editor, where it defaults to `[]`.
+     */
+    var allowedOrigins: Array<BooleanOrString>?
 }
 
 /**

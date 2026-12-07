@@ -427,6 +427,7 @@ external interface IAutoClosingPair {
 
 external interface IAutoClosingPairConditional : IAutoClosingPair {
     var notIn: Array<String>?
+    var beforeText: RegExp?
 }
 
 /**

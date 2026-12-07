@@ -586,6 +586,19 @@ object seedSearchStringFromSelections {
 }
 
 /**
+ * `caseInsensitive | caseSensitive | findOptions`.
+ */
+sealed external interface selectedTextMatchMode
+
+fun selectedTextMatchMode(value: String): selectedTextMatchMode = value.unsafeCast<selectedTextMatchMode>()
+
+object selectedTextMatchModes {
+    inline val caseInsensitive: selectedTextMatchMode get() = selectedTextMatchMode("caseInsensitive")
+    inline val caseSensitive: selectedTextMatchMode get() = selectedTextMatchMode("caseSensitive")
+    inline val findOptions: selectedTextMatchMode get() = selectedTextMatchMode("findOptions")
+}
+
+/**
  * `always | never | whenQuickSuggestion | whenTriggerCharacter`.
  */
 sealed external interface selectionMode
