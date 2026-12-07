@@ -1,6 +1,6 @@
 # ktjs-monaco-editor
 
-<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-monaco-editor-logo.png" width="120" alt="ktjs-monaco-editor"></p>
+<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-monaco-editor-logo.svg" width="120" alt="ktjs-monaco-editor"></p>
 
 Kotlin/JS wrapper for [`monaco-editor`](https://www.npmjs.com/package/monaco-editor) `0.57.0` — the editor
 that powers VS Code — with a bilingual demo, a bilingual documentation site, and a Chromium test suite.

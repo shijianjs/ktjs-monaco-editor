@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 1024 1024" role="img" aria-label="ktjs-monaco-editor logo">
+  <title>ktjs-monaco-editor logo</title>
+  <defs>
+    <linearGradient id="rearFrame" x1="0" y1="0" x2="0.8" y2="1">
+      <stop stop-color="#009bff"/>
+      <stop offset=".45" stop-color="#0049ff"/>
+      <stop offset="1" stop-color="#0014a9"/>
+    </linearGradient>
+    <linearGradient id="rearFill" x1="0" y1="0" x2="1" y2=".8">
+      <stop stop-color="#00e9ff"/>
+      <stop offset=".48" stop-color="#00a9f8"/>
+      <stop offset="1" stop-color="#0037e9"/>
+    </linearGradient>
+    <linearGradient id="screenFrame" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#0049d6"/>
+      <stop offset=".5" stop-color="#001b8e"/>
+      <stop offset="1" stop-color="#0038f5"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#26344a"/>
+      <stop offset=".55" stop-color="#1b2c42"/>
+      <stop offset="1" stop-color="#071b3b"/>
+    </linearGradient>
+    <linearGradient id="upperRibbon" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fff000"/>
+      <stop offset=".24" stop-color="#ffc321"/>
+      <stop offset=".5" stop-color="#ff6b9c"/>
+      <stop offset=".76" stop-color="#e42af1"/>
+      <stop offset="1" stop-color="#7e00f3"/>
+    </linearGradient>
+    <linearGradient id="lowerRibbon" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#003cff"/>
+      <stop offset=".35" stop-color="#007fff"/>
+      <stop offset=".72" stop-color="#00d9f4"/>
+      <stop offset="1" stop-color="#00e9ed"/>
+    </linearGradient>
+    <linearGradient id="ribbonEdge" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffb7ff"/>
+      <stop offset=".5" stop-color="#ff4bff"/>
+      <stop offset="1" stop-color="#00baff"/>
+    </linearGradient>
+    <linearGradient id="playRibbon" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#00e8ff"/>
+      <stop offset=".5" stop-color="#00b4ff"/>
+      <stop offset="1" stop-color="#0050ff"/>
+    </linearGradient>
+    <linearGradient id="playEdge" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#00eaff"/>
+      <stop offset="1" stop-color="#003cff"/>
+    </linearGradient>
+    <linearGradient id="playFace" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#00e7ff"/>
+      <stop offset=".5" stop-color="#00baff"/>
+      <stop offset="1" stop-color="#008cff"/>
+    </linearGradient>
+    <linearGradient id="closeFace" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#00d9ff"/>
+      <stop offset=".55" stop-color="#00baff"/>
+      <stop offset="1" stop-color="#0089ff"/>
+    </linearGradient>
+    <linearGradient id="closeEdge" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#00eaff"/>
+      <stop offset="1" stop-color="#0053ff"/>
+    </linearGradient>
+    <linearGradient id="buttonRed" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ff9a9b"/>
+      <stop offset="1" stop-color="#ff3b4c"/>
+    </linearGradient>
+    <linearGradient id="buttonYellow" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fff46c"/>
+      <stop offset="1" stop-color="#ffc000"/>
+    </linearGradient>
+    <linearGradient id="buttonGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#baff8a"/>
+      <stop offset="1" stop-color="#00e45b"/>
+    </linearGradient>
+    <linearGradient id="buttonInset" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#c5f5ff"/>
+      <stop offset="1" stop-color="#6ad8ff"/>
+    </linearGradient>
+    <linearGradient id="lineColor" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#b4a0ff"/>
+      <stop offset="1" stop-color="#00c9ff"/>
+    </linearGradient>
+    <linearGradient id="lineFade" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#8b9bbd" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#8b9bbd" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#8b9bbd" stop-opacity="0"/>
+    </linearGradient>
+    <path id="edgeTick" d="M0 0H12V8H0Z"/>
+    <path id="codeLine" d="M0 0H20V8H0Z"/>
+  </defs>
+
+
+
+  <g id="rear-triangle">
+    <path d="M72 524V268C72 184 136 124 236 124H264C316 124 352 160 352 212V524Z" fill="url(#rearFill)" stroke="#006bff" stroke-width="8"/>
+    <path d="M84 512V268C84 192 140 136 236 136H260C304 136 336 164 340 204" fill="none" stroke="#b5ffff" stroke-width="6"/>
+  </g>
+
+  <g id="display-frame">
+    <path d="M160 172H888C924 172 948 196 948 232V780C948 808 928 828 896 828H160C124 828 100 804 100 768V228C100 196 124 172 160 172Z" fill="url(#screenFrame)" stroke="#0039f4" stroke-width="8"/>
+    <path d="M160 180H888C920 180 940 200 940 232V768C940 800 920 820 888 820H160C128 820 108 800 108 768V232C108 200 128 180 160 180Z" fill="none" stroke="#008cff" stroke-width="4"/>
+    <path d="M172 272H880C904 272 924 292 924 316V780C924 796 912 808 892 808H172C148 808 132 792 132 768V316C132 292 148 272 172 272Z" fill="url(#screen)" stroke="#001b8c" stroke-width="8"/>
+    <path d="M168 280H880C900 280 916 296 916 316V780" fill="none" stroke="#6a9cff" stroke-width="4" opacity=".65"/>
+  </g>
+
+  <g id="screen-status">
+    <circle cx="764" cy="224" r="20" fill="url(#buttonRed)" stroke="#ffb3b5" stroke-width="3"/>
+    <circle cx="824" cy="224" r="20" fill="url(#buttonYellow)" stroke="#fff7b3" stroke-width="3"/>
+    <circle cx="884" cy="224" r="20" fill="url(#buttonGreen)" stroke="#b9ffc1" stroke-width="3"/>
+    <g fill="#ffd5d6" opacity=".8">
+      <path d="M752 216H756V220H752ZM760 212H764V216H760ZM768 216H772V220H768Z"/>
+      <path d="M812 216H816V220H812ZM820 212H824V216H820ZM828 216H832V220H828Z"/>
+      <path d="M872 216H876V220H872ZM880 212H884V216H880ZM888 216H892V220H888Z"/>
+    </g>
+  </g>
+
+  <g id="screen-code" fill="url(#lineColor)">
+    <use href="#codeLine" x="648" y="324"/>
+    <path d="M648 356H668V364H648Z" fill="#b5a0ff"/>
+    <path d="M688 356H760V364H688Z" fill="#ffc400"/>
+    <use href="#codeLine" x="804" y="356"/>
+    <use href="#codeLine" x="648" y="388"/>
+    <use href="#codeLine" x="728" y="388"/>
+    <path d="M648 420H692V428H648Z" fill="#00baff"/>
+    <path d="M708 420H772V428H708Z" fill="#ffc000"/>
+    <use href="#codeLine" x="648" y="452"/>
+    <use href="#codeLine" x="728" y="452"/>
+    <path d="M648 484H708V492H648Z" fill="#00baff"/>
+    <use href="#codeLine" x="648" y="516"/>
+    <path d="M688 528H712V536H688Z" fill="#ffc000"/>
+    <path d="M728 528H760V536H728Z" fill="#00baff"/>
+    <g fill="#8d9bb7" opacity=".55">
+      <use href="#edgeTick" x="608" y="324"/>
+      <use href="#edgeTick" x="608" y="356"/>
+      <use href="#edgeTick" x="608" y="388"/>
+      <use href="#edgeTick" x="608" y="420"/>
+      <use href="#edgeTick" x="608" y="452"/>
+      <use href="#edgeTick" x="608" y="484"/>
+      <use href="#edgeTick" x="608" y="516"/>
+      <use href="#edgeTick" x="608" y="548"/>
+      <use href="#edgeTick" x="608" y="580"/>
+    </g>
+  </g>
+
+  <g id="terminal-code" fill="none" stroke="#a0b3d4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M532 364V356H544L556 368V388H532V376H548V368H532ZM532 428C544 416 560 428 556 440L548 452 560 464M532 428V444L544 456"/>
+    <path d="M532 484 540 492 532 500M552 484 544 492 552 500M532 512 540 520 552 508"/>
+    <path d="M532 548 556 564 532 580Z"/>
+    <path d="M528 608H540V620H528ZM548 608H560V620H548ZM528 628H540V640H528ZM548 628H560V640H548Z"/>
+  </g>
+
+  <g id="lower-triangle">
+    <path d="M164 668 352 492 636 776C668 808 660 844 628 868 616 876 600 884 580 884H420C388 884 364 872 340 848L164 672Z" fill="url(#lowerRibbon)" stroke="#0036ff" stroke-width="8"/>
+    <path d="M176 668 352 504 628 780C656 808 652 840 624 860 612 868 596 876 576 876H420C392 876 368 864 348 844Z" fill="none" stroke="url(#ribbonEdge)" stroke-width="5"/>
+    <path d="M184 672 352 512 620 784" fill="none" stroke="#00cfff" stroke-width="4" opacity=".65"/>
+  </g>
+
+  <g id="diagonal-ribbon">
+    <path d="M68 524 468 128C484 112 500 104 524 104H640C684 104 704 152 672 184L124 724C88 760 96 796 156 820 84 824 32 772 32 704V604C32 572 44 548 68 524Z" fill="url(#upperRibbon)" stroke="#ff6dff" stroke-width="8"/>
+    <path d="M68 524 468 128C484 112 500 104 524 104H640C676 104 696 140 676 168" fill="none" stroke="#fff8a1" stroke-width="6"/>
+    <path d="M68 524C44 548 36 572 36 604V700C36 756 72 804 128 816" fill="none" stroke="#ffc8ff" stroke-width="6"/>
+    <path d="M124 724C88 760 96 796 156 820" fill="none" stroke="#a300f0" stroke-width="8"/>
+    <path d="M128 712 356 484" fill="none" stroke="#4b00d9" stroke-width="8" opacity=".65"/>
+  </g>
+
+  <g id="play-ribbon">
+    <path d="M616 724 836 516C852 500 868 500 888 508L960 540C980 548 988 560 988 580V796C988 816 980 828 960 840L884 880C864 892 848 888 832 872L616 660C600 644 600 632 616 616L632 600C644 588 656 592 668 604L876 776V540L660 748C644 764 624 764 612 748 604 740 608 732 616 724Z" fill="url(#playRibbon)" stroke="#003bff" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M616 724 836 516C852 500 868 500 888 508L960 540C980 548 988 560 988 580V796C988 816 980 828 960 840L884 880C864 892 848 888 832 872L616 660C600 644 600 632 616 616L632 600C644 588 656 592 668 604L876 776" fill="none" stroke="url(#playEdge)" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M876 540V776" fill="none" stroke="#00d8ff" stroke-width="6"/>
+    <path d="M884 512 956 544C976 552 984 564 984 584V792C984 812 976 824 956 836L884 876C872 884 860 884 848 876L624 656C612 644 608 636 620 624L636 608C644 600 652 600 664 612L872 780" fill="none" stroke="#00e5ff" stroke-width="5" opacity=".85"/>
+    <path d="M876 540V776" fill="none" stroke="#003bff" stroke-width="8"/>
+  </g>
+</svg>

@@ -1,6 +1,6 @@
 # ktjs-monaco-editor
 
-<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-monaco-editor-logo.png" width="120" alt="ktjs-monaco-editor"></p>
+<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-monaco-editor-logo.svg" width="120" alt="ktjs-monaco-editor"></p>
 
 [`monaco-editor`](https://www.npmjs.com/package/monaco-editor) `0.57.0`（VS Code 用的那个编辑器）的
 Kotlin/JS wrapper，附带中英双语演示页、双语文档站和一套 Chromium 测试。
