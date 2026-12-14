@@ -1,5 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 1024 1024" version="1.1" id="svg71" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" role="img" aria-label="ktjs-monaco-editor logo">
-  <title>ktjs-monaco-editor logo</title>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="1024"
+   height="1024"
+   viewBox="0 0 1024 1024"
+   version="1.1"
+   id="svg71"
+   sodipodi:docname="ktjs-monaco-editor-logo.png_00001_.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview71"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="0.7890625"
+     inkscape:cx="511.36634"
+     inkscape:cy="512"
+     inkscape:window-width="1920"
+     inkscape:window-height="1010"
+     inkscape:window-x="1913"
+     inkscape:window-y="-6"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg71" />
   <defs
      id="defs24">
     <linearGradient
@@ -33,7 +64,7 @@
          stop-color="#e660ef"
          id="stop200"
          offset="0"
-         stop-opacity="1" />
+         style="stop-color:#1b5df7;stop-opacity:1;" />
       <stop
          offset="0.5"
          stop-color="#ff6daf"
@@ -58,7 +89,7 @@
          offset="0.5"
          stop-color="#ff6daf"
          id="stop198"
-         stop-opacity="1" />
+         style="stop-color:#6deeff;stop-opacity:1;" />
       <stop
          offset="1"
          stop-color="#ffd000"
@@ -79,7 +110,7 @@
          offset="0.5"
          stop-color="#ff6daf"
          id="stop195"
-         stop-opacity="1" />
+         style="stop-color:#966dff;stop-opacity:1;" />
       <stop
          offset="1"
          stop-color="#ffd000"
@@ -100,7 +131,7 @@
          offset="0.5"
          stop-color="#ff6daf"
          id="stop192"
-         stop-opacity="1" />
+         style="stop-color:#a46dff;stop-opacity:1;" />
       <stop
          offset="1"
          stop-color="#ffd000"
@@ -121,7 +152,7 @@
          offset="0.5"
          stop-color="#ff6daf"
          id="stop189"
-         stop-opacity="1" />
+         style="stop-color:#bf6dff;stop-opacity:1;" />
       <stop
          offset="1"
          stop-color="#ffd000"
@@ -142,7 +173,7 @@
          offset="0.5"
          stop-color="#ff6daf"
          id="stop186"
-         stop-opacity="1" />
+         style="stop-color:#cd6dff;stop-opacity:1;" />
       <stop
          offset="1"
          stop-color="#ffd000"
@@ -163,7 +194,7 @@
          offset="0.5"
          stop-color="#ff6daf"
          id="stop183"
-         stop-opacity="1" />
+         style="stop-color:#ff6de7;stop-opacity:1;" />
       <stop
          offset="1"
          stop-color="#ffd000"
@@ -184,7 +215,7 @@
          offset="0.5"
          stop-color="#ff6daf"
          id="stop180"
-         stop-opacity="1" />
+         style="stop-color:#ff6dc7;stop-opacity:1;" />
       <stop
          offset="1"
          stop-color="#ffd000"
@@ -205,7 +236,7 @@
          offset="0.5"
          stop-color="#ff6daf"
          id="stop177"
-         stop-opacity="1" />
+         style="stop-color:#ff6db3;stop-opacity:1;" />
       <stop
          offset="1"
          stop-color="#ffd000"
@@ -226,7 +257,7 @@
          offset="0.5"
          stop-color="#ff6daf"
          id="stop174"
-         stop-opacity="1" />
+         style="stop-color:#ff6db1;stop-opacity:1;" />
       <stop
          offset="1"
          stop-color="#ffd000"
@@ -247,7 +278,7 @@
          offset="0.5"
          stop-color="#ff6daf"
          id="stop171"
-         stop-opacity="1" />
+         style="stop-color:#b06dff;stop-opacity:1;" />
       <stop
          offset="1"
          stop-color="#ffd000"
@@ -268,7 +299,7 @@
          offset="0.5"
          stop-color="#ff6daf"
          id="stop168"
-         stop-opacity="1" />
+         style="stop-color:#a46dff;stop-opacity:1;" />
       <stop
          offset="1"
          stop-color="#ffd000"
@@ -289,7 +320,7 @@
          offset="0.5"
          stop-color="#ff6daf"
          id="stop165"
-         stop-opacity="1" />
+         style="stop-color:#6d88ff;stop-opacity:1;" />
       <stop
          offset="1"
          stop-color="#ffd000"
@@ -310,7 +341,7 @@
          offset="0.5"
          stop-color="#ff6daf"
          id="stop162"
-         stop-opacity="1" />
+         style="stop-color:#6da6ff;stop-opacity:1;" />
       <stop
          offset="1"
          stop-color="#ffd000"
@@ -331,7 +362,7 @@
          offset="0.5"
          stop-color="#ff6daf"
          id="stop159"
-         stop-opacity="1" />
+         style="stop-color:#6da8ff;stop-opacity:1;" />
       <stop
          offset="1"
          stop-color="#ffd000"
@@ -352,7 +383,7 @@
          offset="0.5"
          stop-color="#ff6daf"
          id="stop156"
-         stop-opacity="1" />
+         style="stop-color:#6daaff;stop-opacity:1;" />
       <stop
          offset="1"
          stop-color="#ffd000"
@@ -373,7 +404,7 @@
          offset="0.5"
          stop-color="#ff6daf"
          id="stop153"
-         stop-opacity="1" />
+         style="stop-color:#6da8ff;stop-opacity:1;" />
       <stop
          offset="1"
          stop-color="#ffd000"
@@ -394,7 +425,7 @@
          offset="0.5"
          stop-color="#ff6daf"
          id="stop150"
-         stop-opacity="1" />
+         style="stop-color:#6d86ff;stop-opacity:1;" />
       <stop
          offset="1"
          stop-color="#ffd000"
@@ -415,7 +446,7 @@
          offset="0.5"
          stop-color="#ff6daf"
          id="stop147"
-         stop-opacity="1" />
+         style="stop-color:#6d76ff;stop-opacity:1;" />
       <stop
          offset="1"
          stop-color="#ffd000"
@@ -436,7 +467,7 @@
          offset="0.5"
          stop-color="#ff6daf"
          id="stop144"
-         stop-opacity="1" />
+         style="stop-color:#766dff;stop-opacity:1;" />
       <stop
          offset="1"
          stop-color="#ffd000"
@@ -457,7 +488,7 @@
          offset="0.5"
          stop-color="#ff6daf"
          id="stop141"
-         stop-opacity="1" />
+         style="stop-color:#826dff;stop-opacity:1;" />
       <stop
          offset="1"
          stop-color="#ffd000"
@@ -478,7 +509,7 @@
          offset="0.5"
          stop-color="#ff6daf"
          id="stop138"
-         stop-opacity="1" />
+         style="stop-color:#9a6dff;stop-opacity:1;" />
       <stop
          offset="1"
          stop-color="#ffd000"
@@ -499,7 +530,7 @@
          offset="0.5"
          stop-color="#ff6daf"
          id="stop135"
-         stop-opacity="1" />
+         style="stop-color:#a46dff;stop-opacity:1;" />
       <stop
          offset="1"
          stop-color="#ffd000"
@@ -517,7 +548,7 @@
          stop-color="#e660ef"
          id="stop131"
          offset="0"
-         stop-opacity="1" />
+         style="stop-color:#7f60ef;stop-opacity:1;" />
       <stop
          offset="0.5"
          stop-color="#ff6daf"
@@ -539,7 +570,7 @@
          stop-color="#e660ef"
          id="stop128"
          offset="0"
-         stop-opacity="1" />
+         style="stop-color:#8760ef;stop-opacity:1;" />
       <stop
          offset="0.5"
          stop-color="#ff6daf"
@@ -561,7 +592,7 @@
          stop-color="#e660ef"
          id="stop125"
          offset="0"
-         stop-opacity="1" />
+         style="stop-color:#9260ef;stop-opacity:1;" />
       <stop
          offset="0.5"
          stop-color="#ff6daf"
@@ -583,7 +614,7 @@
          stop-color="#e660ef"
          id="stop122"
          offset="0"
-         stop-opacity="1" />
+         style="stop-color:#a860ef;stop-opacity:1;" />
       <stop
          offset="0.5"
          stop-color="#ff6daf"
@@ -605,7 +636,7 @@
          stop-color="#e660ef"
          id="stop119"
          offset="0"
-         stop-opacity="1" />
+         style="stop-color:#c960ef;stop-opacity:1;" />
       <stop
          offset="0.5"
          stop-color="#ff6daf"
@@ -627,7 +658,7 @@
          stop-color="#e660ef"
          id="stop116"
          offset="0"
-         stop-opacity="1" />
+         style="stop-color:#df60ef;stop-opacity:1;" />
       <stop
          offset="0.5"
          stop-color="#ff6daf"
@@ -649,7 +680,7 @@
          stop-color="#e660ef"
          id="stop113"
          offset="0"
-         stop-opacity="1" />
+         style="stop-color:#e160ef;stop-opacity:1;" />
       <stop
          offset="0.5"
          stop-color="#ff6daf"
@@ -671,7 +702,7 @@
          stop-color="#e660ef"
          id="stop110"
          offset="0"
-         stop-opacity="1" />
+         style="stop-color:#6076ef;stop-opacity:1;" />
       <stop
          offset="0.5"
          stop-color="#ff6daf"
@@ -693,7 +724,7 @@
          stop-color="#e660ef"
          id="stop107"
          offset="0"
-         stop-opacity="1" />
+         style="stop-color:#6074ef;stop-opacity:1;" />
       <stop
          offset="0.5"
          stop-color="#ff6daf"
@@ -715,7 +746,7 @@
          stop-color="#e660ef"
          id="stop104"
          offset="0"
-         stop-opacity="1" />
+         style="stop-color:#6069ef;stop-opacity:1;" />
       <stop
          offset="0.5"
          stop-color="#ff6daf"
@@ -737,7 +768,7 @@
          stop-color="#e660ef"
          id="stop101"
          offset="0"
-         stop-opacity="1" />
+         style="stop-color:#6063ef;stop-opacity:1;" />
       <stop
          offset="0.5"
          stop-color="#ff6daf"
@@ -759,7 +790,7 @@
          stop-color="#e660ef"
          id="stop98"
          offset="0"
-         stop-opacity="1" />
+         style="stop-color:#6b60ef;stop-opacity:1;" />
       <stop
          offset="0.5"
          stop-color="#ff6daf"
@@ -781,7 +812,7 @@
          stop-color="#e660ef"
          id="stop95"
          offset="0"
-         stop-opacity="1" />
+         style="stop-color:#6d60ef;stop-opacity:1;" />
       <stop
          offset="0.5"
          stop-color="#ff6daf"
@@ -803,7 +834,7 @@
          stop-color="#e660ef"
          id="stop92"
          offset="0"
-         stop-opacity="1" />
+         style="stop-color:#7160ef;stop-opacity:1;" />
       <stop
          offset="0.5"
          stop-color="#ff6daf"
@@ -825,7 +856,7 @@
          stop-color="#e660ef"
          id="stop89"
          offset="0"
-         stop-opacity="1" />
+         style="stop-color:#8760ef;stop-opacity:1;" />
       <stop
          offset="0.5"
          stop-color="#ff6daf"
@@ -847,7 +878,7 @@
          stop-color="#e660ef"
          id="stop86"
          offset="0"
-         stop-opacity="1" />
+         style="stop-color:#8960ef;stop-opacity:1;" />
       <stop
          offset="0.5"
          stop-color="#ff6daf"
@@ -869,7 +900,7 @@
          stop-color="#e660ef"
          id="stop83"
          offset="0"
-         stop-opacity="1" />
+         style="stop-color:#8960ef;stop-opacity:1;" />
       <stop
          offset="0.5"
          stop-color="#ff6daf"
@@ -891,7 +922,7 @@
          stop-color="#e660ef"
          id="stop80"
          offset="0"
-         stop-opacity="1" />
+         style="stop-color:#1b5df7;stop-opacity:1;" />
       <stop
          offset="0.5"
          stop-color="#ff6daf"
@@ -913,7 +944,7 @@
          stop-color="#e660ef"
          id="stop77"
          offset="0"
-         stop-opacity="1" />
+         style="stop-color:#0886fb;stop-opacity:1;" />
       <stop
          offset="0.5"
          stop-color="#ff6daf"
@@ -935,7 +966,7 @@
          stop-color="#e660ef"
          id="stop74"
          offset="0"
-         stop-opacity="1" />
+         style="stop-color:#1b5df7;stop-opacity:1;" />
       <stop
          offset="0.5"
          stop-color="#ff6daf"
@@ -956,7 +987,7 @@
          stop-color="#e660ef"
          id="stop71"
          offset="0"
-         stop-opacity="1" />
+         style="stop-color:#1b5df7;stop-opacity:1;" />
       <stop
          offset="0.5"
          stop-color="#ff6daf"
@@ -1138,6 +1169,7 @@
        id="long-line"
        d="M10 0H94A7 7 0 0 1 94 14H10A7 7 0 0 1 10 0Z" />
     <linearGradient
+       inkscape:collect="always"
        xlink:href="#linearGradient205"
        id="linearGradient203"
        gradientUnits="userSpaceOnUse"
@@ -1485,7 +1517,8 @@
       <path
          fill="url(#rear-ribbon-gradient)"
          d="M 73,548 V 306 c 0,-90 70,-170 158,-170 l 51,-1 c 39,0 67,26 67,64 v 71 z"
-         id="path24" />
+         id="path24"
+         sodipodi:nodetypes="csccscc" />
     </g>
     <g
        id="ribbon-overlap-shading">
@@ -1493,12 +1526,13 @@
          fill="url(#ribbon-outline-gradient)"
          d="M163 685 362 498 639 798C653 814 660 830 659 849 658 881 635 904 603 904H423C392 904 370 893 348 869Z"
          id="path71"
-         />
+         style="fill:url(#linearGradient203)" />
     </g>
     <path
        fill="url(#ribbon-outline-gradient)"
        d="M 86,534 466,130 c 14,-15 28,-24 45,-24 h 130 c 21,0 36,9 45,25 10,19 6,38 -9,53 L 148,738 c -14,14 -24,27 -25,44 -1,28 19,55 47,66 14,6 28,6 43,6 H 201 C 164,854 123.59406,849.87129 100.59406,826.87129 66.594059,792.87129 36,747 36,702 v -94 c 0,-30 17,-52 50,-74 z"
-       id="path69" />
+       id="path69"
+       sodipodi:nodetypes="ccssccccccssssc" />
   </g>
   <g
      id="rising-ribbon-inset" />
