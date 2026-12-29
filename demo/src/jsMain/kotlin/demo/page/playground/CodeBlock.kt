@@ -10,7 +10,11 @@ import web.cssom.Margin
 import web.cssom.Overflow
 import web.cssom.Padding
 import web.cssom.WhiteSpace
+import web.cssom.block
+import web.cssom.monospace
+import web.cssom.preWrap
 import web.cssom.px
+import web.cssom.scroll
 
 /**
  * `<monaco-code-block>`: a read-only block of source code — monospace on a raised surface, scrolling
