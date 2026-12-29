@@ -10,6 +10,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import kotlin.js.unsafeCast
+import web.cssom.px
 import web.dom.document
 import web.html.HTMLElement
 import web.html.HtmlTagName
@@ -24,8 +25,8 @@ import web.html.HtmlTagName
 class MonacoTest {
     private fun container(): HTMLElement {
         val host = document.createElement(HtmlTagName.div)
-        host.style.width = "800px"
-        host.style.height = "600px"
+        host.style.width = 800.px
+        host.style.height = 600.px
         document.body.appendChild(host)
         return host
     }

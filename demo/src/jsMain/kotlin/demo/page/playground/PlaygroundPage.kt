@@ -25,8 +25,10 @@ import web.cssom.Border
 import web.cssom.CSSStyleSheet
 import web.cssom.LineStyle
 import web.cssom.Overflow
+import web.cssom.hidden
 import web.cssom.pct
 import web.cssom.px
+import web.cssom.solid
 import web.dom.TagName
 import web.dom.clickEvent
 import web.dom.document
