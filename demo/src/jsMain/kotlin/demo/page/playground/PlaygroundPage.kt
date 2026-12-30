@@ -19,6 +19,8 @@ import io.github.shijianjs.ktjs.monaco.editor.IStandaloneCodeEditor
 import io.github.shijianjs.ktjs.monaco.editor.IStandaloneEditorConstructionOptions
 import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.button.ButtonElement
+import io.github.shijianjs.ktjs.vaadin.horizontallayout.HorizontalLayoutVariants
+import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
 import js.objects.unsafeJso
 import web.animations.requestAnimationFrame
 import web.cssom.Border
@@ -229,7 +231,9 @@ internal class PlaygroundPage : DemoPage() {
         val right = HtmlTagName.div {
             append(
                 controlsHeading,
-                HtmlTagName.div { append(*buttons.toTypedArray()) },
+                VaadinTagName.horizontalLayout {
+                    addTheme(HorizontalLayoutVariants.spacing, HorizontalLayoutVariants.wrap)
+                }.apply { append(*buttons.toTypedArray()) },
                 outputHeading,
                 output,
                 callHeading,
