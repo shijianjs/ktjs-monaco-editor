@@ -128,12 +128,3 @@ config.module.rules.push({
 
 demo 就是这么做的；[演示](demo.md) 展示了它产出的页面。
 
-## 验证构建
-
-```bash
-./gradlew :demo:e2eTest                       # 演示页面，走 Playwright
-```
-
-封装模块自己的 `jsBrowserTest` 目前被禁用：Kotlin 的测试 bundle 加载不了 monaco 的 CSS 规则（见
-`docs/development/technical-decisions.md` §8）。demo 的 Playwright 套件对着生产 bundle 端到端覆盖封装，
-同时检查 CSS、worker 这类打包问题。

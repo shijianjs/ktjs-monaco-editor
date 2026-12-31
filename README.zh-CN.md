@@ -35,7 +35,7 @@ Monaco.editor.setTheme("vs")
 ```
 
 编辑器需要它自己的样式表，所以消费方的 bundler 必须处理 monaco 的 CSS import 与图标字体。那两条
-webpack 规则写在[快速开始](https://shijianjs.github.io/ktjs-monaco-editor/zh-Hans/guide/getting-started)，
+webpack 规则写在[快速开始](https://shijianjs.github.io/ktjs-monaco-editor/zh-Hans/user-guide/getting-started)，
 本仓库的 `demo/webpack.config.d/monaco-css.js` 是一份能跑的例子。跑在 worker 里的语言还需要 worker
 chunk——`demo/webpack.config.d/monaco-worker.js` 演示怎么产出它，`Monaco.environment` 是把它指过去的
 地方。

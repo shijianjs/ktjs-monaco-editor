@@ -1,4 +1,5 @@
 ---
+slug: /intro
 sidebar_position: 1
 title: Introduction
 ---
@@ -26,7 +27,7 @@ three artifacts.
 | --- | --- |
 | `Monaco.editor` | `monaco.editor`: creating editors, models, themes, markers, tokenisation |
 | `Monaco.languages` | `monaco.languages`: registering languages, providers, and Monarch grammars |
-| `Monaco.Uri`, `Monaco.Position`, `Monaco.Range`, `Monaco.Selection`, `Monaco.KeyMod` | the classes the package exports as values, their statics plus the [`Monaco.uri`/`position`/`range`/`selection`](guide/api-overview.md#value-classes) factories |
+| `Monaco.Uri`, `Monaco.Position`, `Monaco.Range`, `Monaco.Selection`, `Monaco.KeyMod` | the classes the package exports as values, their statics plus the [`Monaco.uri`/`position`/`range`/`selection`](api-overview.md#value-classes) factories |
 | `io.github.shijianjs.ktjs.monaco.{root,editor,languages,worker}` | the declared types, one Kotlin package per upstream namespace |
 | `Monaco.environment` | the global `MonacoEnvironment` hook monaco reads before it starts a language service worker |
 
@@ -51,10 +52,10 @@ An npm package's types are erased at runtime; the wrapper's job is to keep them.
 
 ## Next steps
 
-- [Getting started](guide/getting-started.md) — the dependency, a first editor, the bundler rules
+- [Getting started](getting-started.md) — the dependency, a first editor, the bundler rules
   monaco needs.
-- [API overview](guide/api-overview.md) — how the declarations are organised and how to read them.
-- [Demo](guide/demo.md) — what the live page calls and what each call shows.
+- [API overview](api-overview.md) — how the declarations are organised and how to read them.
+- [Demo](demo.md) — what the live page calls and what each call shows.
 
 ## How the pieces fit together
 

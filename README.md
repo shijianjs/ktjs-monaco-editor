@@ -35,7 +35,7 @@ Monaco.editor.setTheme("vs")
 ```
 
 The editor needs its stylesheet, so a consumer's bundler must handle monaco's CSS imports and its icon
-fonts. The two webpack rules are in [Getting started](https://shijianjs.github.io/ktjs-monaco-editor/guide/getting-started)
+fonts. The two webpack rules are in [Getting started](https://shijianjs.github.io/ktjs-monaco-editor/user-guide/getting-started)
 and, as a working example, in this repository's `demo/webpack.config.d/monaco-css.js`. A language that
 runs in a worker also needs the worker chunk — `demo/webpack.config.d/monaco-worker.js` shows how, and
 `Monaco.environment` is where the URL is pointed at it.

@@ -1,4 +1,5 @@
 ---
+slug: /intro
 sidebar_position: 1
 title: 简介
 ---
@@ -23,7 +24,7 @@ title: 简介
 | --- | --- |
 | `Monaco.editor` | `monaco.editor`：创建编辑器、模型、主题、标记、分词 |
 | `Monaco.languages` | `monaco.languages`：注册语言、provider 与 Monarch 语法 |
-| `Monaco.Uri`、`Monaco.Position`、`Monaco.Range`、`Monaco.Selection`、`Monaco.KeyMod` | 上游以「值」导出的类：静态成员，以及 [`Monaco.uri`/`position`/`range`/`selection` 工厂](guide/api-overview.md) |
+| `Monaco.Uri`、`Monaco.Position`、`Monaco.Range`、`Monaco.Selection`、`Monaco.KeyMod` | 上游以「值」导出的类：静态成员，以及 [`Monaco.uri`/`position`/`range`/`selection` 工厂](api-overview.md) |
 | `io.github.shijianjs.ktjs.monaco.{root,editor,languages,worker}` | 声明的类型，一个上游命名空间对应一个 Kotlin 包 |
 | `Monaco.environment` | 全局 `MonacoEnvironment` 钩子，monaco 启动语言服务 worker 前会读它 |
 
@@ -45,9 +46,9 @@ npm 包的类型在运行时会丢失，封装的意义是把它保留下来：
 
 ## 下一步
 
-- [快速开始](guide/getting-started.md)——依赖、第一个编辑器、monaco 需要的打包规则。
-- [API 概览](guide/api-overview.md)——声明如何组织、怎么读。
-- [演示](guide/demo.md)——在线页面调用了什么，每个调用展示了什么。
+- [快速开始](getting-started.md)——依赖、第一个编辑器、monaco 需要的打包规则。
+- [API 概览](api-overview.md)——声明如何组织、怎么读。
+- [演示](demo.md)——在线页面调用了什么，每个调用展示了什么。
 
 ## 各部分如何拼起来
 

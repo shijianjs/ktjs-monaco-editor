@@ -136,13 +136,3 @@ features that depend on the worker stay silent. Two steps fix it:
 
 The demo does exactly this; [Demo](demo.md) shows the page it produces.
 
-## Verifying a build
-
-```bash
-./gradlew :demo:e2eTest                       # the demo page, through Playwright
-```
-
-The wrapper module's own `jsBrowserTest` is currently disabled: Kotlin's test bundle does not load
-monaco's CSS rules (see `docs/development/technical-decisions.md` §8). The demo's Playwright suite
-covers the wrapper end to end against the production bundle, which is also where bundling problems
-(CSS, workers) show up.
