@@ -2,7 +2,7 @@
 
 <p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-monaco-editor-logo.svg" width="120" alt="ktjs-monaco-editor"></p>
 
-[`monaco-editor`](https://www.npmjs.com/package/monaco-editor) `0.57.0`（VS Code 用的那个编辑器）的
+[`monaco-editor`](https://www.npmjs.com/package/monaco-editor) `0.58.0`（VS Code 用的那个编辑器）的
 Kotlin/JS wrapper，附带中英双语演示页、双语文档站和一套 Chromium 测试。
 
 [English](README.md) | [简体中文](README.zh-CN.md)
@@ -15,7 +15,7 @@ Kotlin/JS wrapper，附带中英双语演示页、双语文档站和一套 Chrom
 
 ```kotlin
 dependencies {
-    implementation("io.github.shijianjs:ktjs-monaco-editor:0.57.0-kt.1")
+    implementation("io.github.shijianjs:ktjs-monaco-editor:0.58.0-kt.1")
 }
 ```
 
@@ -60,7 +60,7 @@ chunk——`demo/webpack.config.d/monaco-worker.js` 演示怎么产出它，`Mon
 
 | 模块 | npm 包 | wrapper 版本 |
 | --- | --- | --- |
-| [ktjs-monaco-editor](ktjs-monaco-editor/README.zh-CN.md) | `monaco-editor` | `0.57.0-kt.1` |
+| [ktjs-monaco-editor](ktjs-monaco-editor/README.zh-CN.md) | `monaco-editor` | `0.58.0-kt.1` |
 
 - `ktjs-monaco-editor` 是发布模块；`demo` 与 `docs` 不发布，也不进 Dokka。
 - `demo` 挂在 Pages 的 `/demo/`；`docs` 就是站点本身，Dokka 产物在 `/api/`。
@@ -82,14 +82,14 @@ chunk——`demo/webpack.config.d/monaco-worker.js` 演示怎么产出它，`Mon
 - JDK 21 或更高（构建用 Gradle 9.4.1）。
 - Node 与 npm 由 Kotlin Gradle 插件自动下载；`gradle.properties` 里的 `kotlin.js.yarn=false` 保留 npm
   作为包管理器。
-- wrapper 的浏览器测试跑 Karma headless，需要一个 Chrome/Chromium；demo 的端到端测试同样需要，由
-  `./gradlew :demo:installPlaywrightBrowsers` 下载。
+- demo 的端到端测试需要一个 Chrome/Chromium，由 `./gradlew :demo:installPlaywrightBrowsers` 下载。
+  （模块自己的 `jsBrowserTest` 在构建里被禁用：Kotlin 测试包的 webpack 配置不加载 monaco 的 CSS 规则，
+  真实编辑器由 demo 的 Playwright 套件驱动。）
 
 ## 构建与测试
 
 ```bash
-./gradlew build                       # 编译、Detekt、wrapper 测试
-./gradlew :ktjs-monaco-editor:jsBrowserTest
+./gradlew build                       # 编译、Detekt、生成声明一致性检查
 
 # demo 页的端到端检查（Playwright，针对打包产物）
 ./gradlew :demo:installPlaywrightBrowsers
@@ -117,7 +117,7 @@ Gradle 插件、落地页用到的工具箱——因为那几个模块各有自�
 
 发布配置统一在根 [`build.gradle.kts`](build.gradle.kts)。发布走 `.github/workflows/release.yml`：签名、
 为每个 Maven 坐标打一个归档、把注册推给共享的 Maven Central hub，由 hub 合并成一次 deployment。目前还
-没有发布过，见 [`TODO.md`](TODO.md)。
+首个版本（`0.58.0-kt.1`）已随 `release-1` 注册到 hub 队列，等待手动 `upload=true`，见 [`TODO.md`](TODO.md)。
 
 ## 许可
 

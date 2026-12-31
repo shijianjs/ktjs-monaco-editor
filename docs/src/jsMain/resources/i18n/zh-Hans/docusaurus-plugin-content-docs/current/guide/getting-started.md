@@ -18,9 +18,9 @@ monaco 它的 worker 在哪。第一件是 Gradle 的事，后两件取决于你
 
 ```kotlin
 dependencies {
-    implementation("io.github.shijianjs:ktjs-monaco-editor:0.57.0-kt.1")
+    implementation("io.github.shijianjs:ktjs-monaco-editor:0.58.0-kt.1")
     // 由封装发布的 POM 带入；这里列出来是为了让版本可见。
-    implementation(npm("monaco-editor", "0.57.0"))
+    implementation(npm("monaco-editor", "0.58.0"))
     // monaco 样式表需要的两个 loader，见下面的「打包器」。
     devNpm("css-loader", "6.11.0")
     devNpm("style-loader", "4.0.0")
@@ -92,12 +92,12 @@ config.module.rules.push({
 })
 ```
 
-本仓库把这份文件放在两处——封装模块（给它自己的 Karma 测试 bundle 用）和 demo（给页面 bundle 用）——
+本仓库把这份文件放在两处——封装模块（给它自己的测试 bundle 用）和 demo（给页面 bundle 用）——
 两份内容完全一致。封装没法替你完成这一步：用哪个 loader 是消费者自己的打包器配置。
 
 ## Worker
 
-`monaco-editor` 0.57 用 `new URL('…/editor.worker.js?esm', import.meta.url)` 启动语言服务 worker，
+`monaco-editor` 0.58 用 `new URL('…/editor.worker.js?esm', import.meta.url)` 启动语言服务 worker，
 这是 Vite 风格的写法，webpack 解析不了；项目不给答案的话，页面会报
 `Failed to fetch dynamically imported module`，依赖 worker 的功能则静默失效。两步解决：
 
@@ -131,10 +131,9 @@ demo 就是这么做的；[演示](demo.md) 展示了它产出的页面。
 ## 验证构建
 
 ```bash
-./gradlew :ktjs-monaco-editor:jsBrowserTest   # 封装自己的 Chromium 测试
 ./gradlew :demo:e2eTest                       # 演示页面，走 Playwright
 ```
 
-封装自身的测试通过 Karma 在 Chromium 里跑，检查的是真实包而不是 mock：写错的 `@JsName`、
-漏掉的成员、错的值类型都会在这里失败。demo 的测试跑在生产 bundle 上，只有在你打真实包时才会暴露
-CSS、worker 这类打包问题。
+封装模块自己的 `jsBrowserTest` 目前被禁用：Kotlin 的测试 bundle 加载不了 monaco 的 CSS 规则（见
+`docs/development/technical-decisions.md` §8）。demo 的 Playwright 套件对着生产 bundle 端到端覆盖封装，
+同时检查 CSS、worker 这类打包问题。

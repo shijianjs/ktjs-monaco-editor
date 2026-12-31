@@ -10,7 +10,7 @@ the editor behind VS Code. It wraps the package's own ESM API — the same objec
 consumer gets — into `external` Kotlin declarations checked at compile time, so an editor is built
 from typed calls rather than from `dynamic`.
 
-The wrapper tracks `monaco-editor` `0.57.0` and is generated from the package's declaration file:
+The wrapper tracks `monaco-editor` `0.58.0` and is generated from the package's declaration file:
 [`editor.api.d.ts`](https://github.com/microsoft/monaco-editor/blob/main/src/editor/editor.api.d.ts).
 `scripts/generate-api.py` reads that file and writes the declarations, so an upstream release is an
 upstream bump plus a regeneration — see
@@ -30,9 +30,9 @@ three artifacts.
 | `io.github.shijianjs.ktjs.monaco.{root,editor,languages,worker}` | the declared types, one Kotlin package per upstream namespace |
 | `Monaco.environment` | the global `MonacoEnvironment` hook monaco reads before it starts a language service worker |
 
-Everything monaco types in `editor.api.d.ts` is declared: 300 interfaces, 17 classes, 48 enums,
-37 type aliases, 76 functions and constants. The handful of declarations the wrapper deliberately
-leaves out, and why, are listed in
+Everything monaco types in `editor.api.d.ts` is declared: of 461 declarations, 456 are emitted
+(281 interfaces, 17 classes, 48 enums, 34 type aliases, 70 functions and 6 constants) and 5 are
+deliberately left out. The excluded ones, and why, are listed in
 [coverage](https://github.com/shijianjs/ktjs-monaco-editor/blob/main/docs/development/coverage.md).
 
 ## What a wrapper is here
@@ -60,7 +60,7 @@ An npm package's types are erased at runtime; the wrapper's job is to keep them.
 
 ```mermaid
 flowchart LR
-  D["editor.api.d.ts<br/>(monaco-editor 0.57.0)"] --> G["scripts/generate-api.py"]
+  D["editor.api.d.ts<br/>(monaco-editor 0.58.0)"] --> G["scripts/generate-api.py"]
   G --> W["ktjs-monaco-editor<br/>external declarations"]
   H["Monaco.kt<br/>(hand written entry)"] --> W
   W --> A["your Kotlin/JS app"]

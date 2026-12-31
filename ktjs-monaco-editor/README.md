@@ -1,13 +1,13 @@
 # ktjs-monaco-editor
 
-Kotlin/JS wrapper for [`monaco-editor`](https://www.npmjs.com/package/monaco-editor) `0.57.0`. One npm
+Kotlin/JS wrapper for [`monaco-editor`](https://www.npmjs.com/package/monaco-editor) `0.58.0`. One npm
 package, one Gradle module, one Kotlin package, and one entry point: `Monaco`.
 
 ## Installation
 
 ```kotlin
 dependencies {
-    implementation("io.github.shijianjs:ktjs-monaco-editor:0.57.0-kt.1")
+    implementation("io.github.shijianjs:ktjs-monaco-editor:0.58.0-kt.1")
 }
 ```
 
@@ -71,7 +71,8 @@ config.module.rules.push(
 ## Build and test
 
 ```bash
-./gradlew :ktjs-monaco-editor:jsBrowserTest    # Karma, headless Chrome
+# The wrapper's jsBrowserTest task is disabled (Kotlin's test bundle cannot load monaco's CSS rules);
+# use the demo's Playwright suite instead: ./gradlew :demo:e2eTest
 ```
 
 After adding or upgrading an npm dependency, refresh the shared lock file:

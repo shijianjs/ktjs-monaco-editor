@@ -2,7 +2,7 @@
 
 <p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-monaco-editor-logo.svg" width="120" alt="ktjs-monaco-editor"></p>
 
-Kotlin/JS wrapper for [`monaco-editor`](https://www.npmjs.com/package/monaco-editor) `0.57.0` — the editor
+Kotlin/JS wrapper for [`monaco-editor`](https://www.npmjs.com/package/monaco-editor) `0.58.0` — the editor
 that powers VS Code — with a bilingual demo, a bilingual documentation site, and a Chromium test suite.
 
 [English](README.md) | [简体中文](README.zh-CN.md)
@@ -15,7 +15,7 @@ that powers VS Code — with a bilingual demo, a bilingual documentation site, a
 
 ```kotlin
 dependencies {
-    implementation("io.github.shijianjs:ktjs-monaco-editor:0.57.0-kt.1")
+    implementation("io.github.shijianjs:ktjs-monaco-editor:0.58.0-kt.1")
 }
 ```
 
@@ -62,7 +62,7 @@ CSS left to the consumer — is in
 
 | Module | npm package | Wrapper version |
 | --- | --- | --- |
-| [ktjs-monaco-editor](ktjs-monaco-editor/README.md) | `monaco-editor` | `0.57.0-kt.1` |
+| [ktjs-monaco-editor](ktjs-monaco-editor/README.md) | `monaco-editor` | `0.58.0-kt.1` |
 
 - `ktjs-monaco-editor` is the published module; `demo` and `docs` are published nowhere and are not
   part of the Dokka output.
@@ -89,14 +89,15 @@ once in the root [`package.json`](package.json); the revision is read per module
 - JDK 21 or newer (the build uses Gradle 9.4.1).
 - Node and npm are downloaded automatically by the Kotlin Gradle plugin; `kotlin.js.yarn=false` in
   `gradle.properties` keeps npm as the package manager.
-- A Chrome or Chromium binary for the wrapper's browser tests (Karma runs them headless), and one for the
-  demo's end-to-end suite, which `./gradlew :demo:installPlaywrightBrowsers` downloads.
+- A Chrome or Chromium binary for the demo's end-to-end suite, which
+  `./gradlew :demo:installPlaywrightBrowsers` downloads. (The wrapper's own `jsBrowserTest` is disabled
+  in the module build: Kotlin's test webpack bundle does not load monaco's CSS rules, and the demo's
+  Playwright suite drives real editors instead.)
 
 ## Build and test
 
 ```bash
-./gradlew build                       # compile, Detekt, wrapper tests
-./gradlew :ktjs-monaco-editor:jsBrowserTest
+./gradlew build                       # compile, Detekt, generated-declaration check
 
 # End-to-end checks for the demo page (Playwright, against the bundled output)
 ./gradlew :demo:installPlaywrightBrowsers
@@ -126,7 +127,8 @@ kit's browser bundle is not a Maven artifact: it ships as a resource of the kit'
 Publishing is configured once in the root [`build.gradle.kts`](build.gradle.kts). Releases run through
 `.github/workflows/release.yml`: it signs the artifacts, packages one archive per Maven coordinate and
 registers them with the shared Maven Central hub, which merges the pending registrations into a single
-deployment. The wrapper is not published yet — see [`TODO.md`](TODO.md).
+deployment. The first release (`0.58.0-kt.1`) is registered with the hub as `release-1` and waits for
+the hub's manual upload — see [`TODO.md`](TODO.md).
 
 ## License
 

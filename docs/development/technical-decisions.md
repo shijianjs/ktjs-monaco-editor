@@ -5,7 +5,7 @@ was made and, where it matters, the alternative that was rejected.
 
 ## 1. The declarations are generated, not hand-written
 
-`editor.api.d.ts` is 8370 lines and covers 455 declarations. Writing them by hand would be a
+`editor.api.d.ts` is 8370 lines and covers 461 declarations (456 emitted, 5 excluded). Writing them by hand would be a
 transcription exercise with no way to tell drift from intent, and an upstream release would mean
 re-reading the whole file.
 
@@ -103,25 +103,19 @@ The Kotlin/JS webpack plugin reads `webpack.config.d` from the **module** direct
 (`KotlinWebpack.configDirectory`), so each Gradle module that bundles monaco needs its own copy.
 Playwright's test task, notably, does not pass a config directory at all — see 8.
 
-## 8. Browser tests run under Karma, not Playwright
+## 8. Browser tests: the demo's Playwright suite, wrapper suite disabled
 
-The wrapper's tests must exercise the real package in a real browser. Kotlin/JS offers two runners:
-
-- `useKarma { useChromeHeadless() }` — the Karma test bundle reads the module's
-  `webpack.config.d`, so monaco's CSS rules apply;
-- `usePlaywright()` — the generated `WebpackBundleKotlinJsTests` config is built **without** a
-  `configDirectory` (`KotlinKarma` passes one, `KotlinPlaywright` does not, sources of
-  `kotlin-gradle-plugin` 2.4.21), so a Playwright-run test bundle cannot see `webpack.config.d` and
-  fails on monaco's CSS imports.
-
-Hence Karma + `useChromeHeadless()` for the module, and Playwright only for the demo's end-to-end
-suite, which loads the production bundle over HTTP and needs no bundle of its own. That suite's
-Chromium comes from `:demo:installPlaywrightBrowsers`, which the build registers itself because the
-wrapper module no longer generates the Kotlin task.
+The wrapper's tests must exercise the real package in a real browser, but the generated kotlin test
+webpack config is built **without** a `configDirectory`, so the module's `webpack.config.d` (monaco's
+CSS rules) does not apply and the test bundle fails on monaco's CSS imports. Karma used to work
+around that, but its git dependency no longer installs under npm 11. The module's `jsBrowserTest` is
+therefore disabled; the demo's Playwright end-to-end suite loads the production bundle over HTTP
+and drives real editors, including CSS and worker behaviour. That suite's Chromium comes from
+`:demo:installPlaywrightBrowsers`, which the build registers itself.
 
 ## 9. The worker is an extra webpack entry
 
-`monaco-editor` 0.57 starts its language service worker with
+`monaco-editor` 0.58 starts its language service worker with
 `new URL('…/editor.worker.js?esm', import.meta.url)` — a Vite-shaped pattern. webpack cannot resolve
 it, and the page then logs `Failed to fetch dynamically imported module` while features that need
 the worker silently do nothing.

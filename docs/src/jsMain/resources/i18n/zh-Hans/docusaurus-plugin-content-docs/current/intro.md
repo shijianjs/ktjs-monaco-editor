@@ -9,7 +9,7 @@ title: 简介
 使用的编辑器）的 Kotlin/JS 封装。它把该包自带的 ESM API——也就是 TypeScript 使用到的同一批对象——
 包装成编译期会检查的 Kotlin `external` 声明，因此创建编辑器是带类型的调用，而不是 `dynamic`。
 
-封装对应 `monaco-editor` `0.57.0`，声明由该包的声明文件生成：
+封装对应 `monaco-editor` `0.58.0`，声明由该包的声明文件生成：
 [`editor.api.d.ts`](https://github.com/microsoft/monaco-editor/blob/main/src/editor/editor.api.d.ts)。
 `scripts/generate-api.py` 读取这个文件并写出声明，所以跟随上游升级 = 升级 npm 版本 + 重新生成，
 细节见[开发文档](https://github.com/shijianjs/ktjs-monaco-editor/tree/main/docs/development)。
@@ -27,8 +27,8 @@ title: 简介
 | `io.github.shijianjs.ktjs.monaco.{root,editor,languages,worker}` | 声明的类型，一个上游命名空间对应一个 Kotlin 包 |
 | `Monaco.environment` | 全局 `MonacoEnvironment` 钩子，monaco 启动语言服务 worker 前会读它 |
 
-`editor.api.d.ts` 里 monaco 写出的类型全部都有声明：300 个 interface、17 个 class、48 个 enum、
-37 个 type alias、76 个函数与常量。少数刻意不做的声明及理由列在
+`editor.api.d.ts` 里 monaco 写出的类型共 461 条：其中 456 条已生成（281 个 interface、17 个 class、
+48 个 enum、34 个 type alias、70 个函数、6 个常量），5 条刻意不做。排除项及理由列在
 [覆盖清单](https://github.com/shijianjs/ktjs-monaco-editor/blob/main/docs/development/coverage.md)。
 
 ## 这里的「封装」是什么
@@ -53,7 +53,7 @@ npm 包的类型在运行时会丢失，封装的意义是把它保留下来：
 
 ```mermaid
 flowchart LR
-  D["editor.api.d.ts<br/>(monaco-editor 0.57.0)"] --> G["scripts/generate-api.py"]
+  D["editor.api.d.ts<br/>(monaco-editor 0.58.0)"] --> G["scripts/generate-api.py"]
   G --> W["ktjs-monaco-editor<br/>external 声明"]
   H["Monaco.kt<br/>(手写入口)"] --> W
   W --> A["你的 Kotlin/JS 应用"]

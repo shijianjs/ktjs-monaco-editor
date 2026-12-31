@@ -1,6 +1,6 @@
 ---
 title: ktjs-monaco-editor
-description: monaco-editor 0.57.0 wrapped for Kotlin/JS
+description: monaco-editor 0.58.0 wrapped for Kotlin/JS
 hide_table_of_contents: true
 ---
 
@@ -12,7 +12,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
     it carries whatever `baseUrl` this site is deployed under. The SVG is not imported: this site
     runs SVGR, so an import would hand the hero a React component instead of a URL. */}
 
-<ktjs-hero logo-src={useBaseUrl('/img/ktjs-monaco-editor-logo.svg')} title="ktjs-monaco-editor" tagline="monaco-editor 0.57.0 wrapped for Kotlin/JS">
+<ktjs-hero logo-src={useBaseUrl('/img/ktjs-monaco-editor-logo.svg')} title="ktjs-monaco-editor" tagline="monaco-editor 0.58.0 wrapped for Kotlin/JS">
 
 <ktjs-action kind="primary" href="intro">Get started</ktjs-action>
 
@@ -31,9 +31,9 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <ktjs-feature icon="lucide:code" title="The same API as TypeScript">`Monaco.editor` and `Monaco.languages` are the package's own namespace objects; `Monaco.Range`, `Monaco.Uri` and `Monaco.KeyMod` are the exported value classes, with factories for construction.</ktjs-feature>
 
-<ktjs-feature icon="lucide:refresh-cw" title="Generated from upstream">`scripts/generate-api.py` reads the declaration file and writes the wrapper, so an npm upgrade is a regeneration instead of a rewrite — 300 interfaces, 17 classes, 48 enums.</ktjs-feature>
+<ktjs-feature icon="lucide:refresh-cw" title="Generated from upstream">`scripts/generate-api.py` reads the declaration file and writes the wrapper, so an npm upgrade is a regeneration instead of a rewrite — 456 of 461 declarations emitted.</ktjs-feature>
 
-<ktjs-feature icon="lucide:flask-conical" title="Tested in a real browser">The module's cases run in Chromium through Karma against the real package; the demo's Playwright suite checks the production bundle, CSS and workers included.</ktjs-feature>
+<ktjs-feature icon="lucide:flask-conical" title="Tested in a real browser">The demo's Playwright suite drives real editors in Chromium against the production bundle, CSS and workers included.</ktjs-feature>
 
 <ktjs-feature icon="lucide:book-open" title="Docs are Kotlin too">This site is a Kotlin/JS module built by ktjs-docusaurus: typed configuration and sidebars, Markdown pages, English and Chinese.</ktjs-feature>
 
@@ -49,6 +49,6 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <ktjs-step href="guide/api-overview" title="API overview">Value classes, literal unions, optional members — how to read the declarations.</ktjs-step>
 
-<ktjs-step href="https://shijianjs.github.io/ktjs-monaco-editor/demo/" title="Live demo">An editor, seven wrapper calls, and the Kotlin source of each call.</ktjs-step>
+<ktjs-step href="https://shijianjs.github.io/ktjs-monaco-editor/demo/" title="Live demo">An editor, nine wrapper calls, and the Kotlin source of each call.</ktjs-step>
 
 </ktjs-next-steps>

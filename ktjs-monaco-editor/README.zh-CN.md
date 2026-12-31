@@ -1,13 +1,13 @@
 # ktjs-monaco-editor
 
-[`monaco-editor`](https://www.npmjs.com/package/monaco-editor) `0.57.0` 的 Kotlin/JS wrapper。一个 npm 包、
+[`monaco-editor`](https://www.npmjs.com/package/monaco-editor) `0.58.0` 的 Kotlin/JS wrapper。一个 npm 包、
 一个 Gradle 模块、一个 Kotlin 包，一个入口：`Monaco`。
 
 ## 安装
 
 ```kotlin
 dependencies {
-    implementation("io.github.shijianjs:ktjs-monaco-editor:0.57.0-kt.1")
+    implementation("io.github.shijianjs:ktjs-monaco-editor:0.58.0-kt.1")
 }
 ```
 
@@ -67,7 +67,8 @@ config.module.rules.push(
 ## 构建与测试
 
 ```bash
-./gradlew :ktjs-monaco-editor:jsBrowserTest    # Karma + headless Chrome
+# 模块的 jsBrowserTest 已禁用（Kotlin 测试包加载不了 monaco 的 CSS 规则）；改跑 demo 的 Playwright 套件：
+# ./gradlew :demo:e2eTest
 ```
 
 新增或升级 npm 依赖后，刷新共享锁文件：

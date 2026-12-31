@@ -15,6 +15,7 @@ See docs/development/technical-decisions.md for why those stay manual.
 
 import argparse
 import hashlib
+import json
 import re
 import sys
 from pathlib import Path
@@ -23,6 +24,12 @@ ROOT = Path(__file__).resolve().parent.parent
 PKG_DIR = ROOT / "ktjs-monaco-editor/src/jsMain/kotlin/io/github/shijianjs/ktjs/monaco"
 API = ROOT / "build/js/node_modules/monaco-editor/esm/vs/editor/editor.api.d.ts"
 NPM_PACKAGE = "monaco-editor"
+
+
+def pinned_version():
+    """The upstream version pinned in package.json, so headers never drift from the wrapper version."""
+    manifest = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+    return manifest["dependencies"][NPM_PACKAGE]
 
 # Longest name a union may take before it is shortened (see `shorten_union_name`). Generous enough
 # for `IMouseTargetRangeOrIMouseTargetContentText`, short enough that Dokka's per-declaration file
@@ -1897,12 +1904,12 @@ def pascal_owner(owner):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--version", default="0.57.0")
+    parser.add_argument("--version", default=None, help="defaults to the version pinned in package.json")
     parser.add_argument("--report", action="store_true")
     parser.add_argument("--coverage", action="store_true")
     args = parser.parse_args()
 
-    gen = Generator(args.version)
+    gen = Generator(args.version or pinned_version())
     gen.imports = {}
     gen.run()
     print(f"generated: {gen.stats}")

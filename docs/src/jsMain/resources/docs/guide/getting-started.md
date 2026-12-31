@@ -19,9 +19,9 @@ other two depend on your bundler.
 
 ```kotlin
 dependencies {
-    implementation("io.github.shijianjs:ktjs-monaco-editor:0.57.0-kt.1")
+    implementation("io.github.shijianjs:ktjs-monaco-editor:0.58.0-kt.1")
     // Added by the wrapper's published POM; listed here so the version is visible.
-    implementation(npm("monaco-editor", "0.57.0"))
+    implementation(npm("monaco-editor", "0.58.0"))
     // The two loaders monaco's stylesheets need (see "Bundler" below).
     devNpm("css-loader", "6.11.0")
     devNpm("style-loader", "4.0.0")
@@ -97,13 +97,13 @@ config.module.rules.push({
 })
 ```
 
-This repository keeps that file in two places — the wrapper module (for its Karma test bundle) and
+This repository keeps that file in two places — the wrapper module (for its own test bundle) and
 the demo (for the page bundle) — and both copies are identical. The wrapper cannot do it for you:
 which loader runs is the consumer's bundler configuration.
 
 ## Workers
 
-`monaco-editor` 0.57 starts its language service worker with
+`monaco-editor` 0.58 starts its language service worker with
 `new URL('…/editor.worker.js?esm', import.meta.url)`, a Vite-shaped pattern webpack cannot resolve;
 without an answer from the project, the page logs `Failed to fetch dynamically imported module` and
 features that depend on the worker stay silent. Two steps fix it:
@@ -139,11 +139,10 @@ The demo does exactly this; [Demo](demo.md) shows the page it produces.
 ## Verifying a build
 
 ```bash
-./gradlew :ktjs-monaco-editor:jsBrowserTest   # the wrapper's own Chromium tests
 ./gradlew :demo:e2eTest                       # the demo page, through Playwright
 ```
 
-The wrapper's tests run in Chromium through Karma, so they check the real package rather than a
-mock: a wrong `@JsName`, a dropped member or a wrong value type fails there. The demo's suite runs
-against the production bundle, which is the only place where bundling problems (CSS, workers) show
-up.
+The wrapper module's own `jsBrowserTest` is currently disabled: Kotlin's test bundle does not load
+monaco's CSS rules (see `docs/development/technical-decisions.md` §8). The demo's Playwright suite
+covers the wrapper end to end against the production bundle, which is also where bundling problems
+(CSS, workers) show up.

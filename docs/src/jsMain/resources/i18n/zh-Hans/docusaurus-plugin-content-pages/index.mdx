@@ -1,6 +1,6 @@
 ---
 title: ktjs-monaco-editor
-description: monaco-editor 0.57.0 的 Kotlin/JS 封装
+description: monaco-editor 0.58.0 的 Kotlin/JS 封装
 hide_table_of_contents: true
 ---
 
@@ -11,7 +11,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
     `logo` 用 `useBaseUrl` 取，这样 URL 会带上本站实际的 `baseUrl`
     （这个 SVG 不能 import：本站启用了 SVGR，拿到的是 React 组件）。 */}
 
-<ktjs-hero logo-src={useBaseUrl('/img/ktjs-monaco-editor-logo.svg')} title="ktjs-monaco-editor" tagline="monaco-editor 0.57.0 的 Kotlin/JS 封装">
+<ktjs-hero logo-src={useBaseUrl('/img/ktjs-monaco-editor-logo.svg')} title="ktjs-monaco-editor" tagline="monaco-editor 0.58.0 的 Kotlin/JS 封装">
 
 <ktjs-action kind="primary" href="intro">开始阅读</ktjs-action>
 
@@ -30,9 +30,9 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 
 <ktjs-feature icon="lucide:code" title="与 TypeScript 同一套 API">`Monaco.editor`、`Monaco.languages` 就是包自己的命名空间对象；`Monaco.Range`、`Monaco.Uri`、`Monaco.KeyMod` 是导出的值类，并配了用于构造的工厂。</ktjs-feature>
 
-<ktjs-feature icon="lucide:refresh-cw" title="由上游生成">`scripts/generate-api.py` 读声明文件并写出封装，所以升级 npm 版本等于重新生成而不是重写——300 个 interface、17 个 class、48 个 enum。</ktjs-feature>
+<ktjs-feature icon="lucide:refresh-cw" title="由上游生成">`scripts/generate-api.py` 读声明文件并写出封装，所以升级 npm 版本等于重新生成而不是重写——461 条声明中已生成 456 条。</ktjs-feature>
 
-<ktjs-feature icon="lucide:flask-conical" title="在真实浏览器里测">模块的用例通过 Karma 在 Chromium 里跑真实包；demo 的 Playwright 套件检查生产 bundle，包括 CSS 与 worker。</ktjs-feature>
+<ktjs-feature icon="lucide:flask-conical" title="在真实浏览器里测">demo 的 Playwright 套件在 Chromium 里对着生产 bundle 驱动真实编辑器，包括 CSS 与 worker。</ktjs-feature>
 
 <ktjs-feature icon="lucide:book-open" title="文档也是 Kotlin">本站就是由 ktjs-docusaurus 构建的 Kotlin/JS 模块：类型化的配置与侧边栏、Markdown 页面、中英双语。</ktjs-feature>
 

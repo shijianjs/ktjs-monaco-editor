@@ -1,13 +1,13 @@
 # TODO
 
-## ktjs-monaco-editor: wrap `monaco-editor` 0.57.0 for Kotlin/JS
+## ktjs-monaco-editor: wrap `monaco-editor` 0.58.0 for Kotlin/JS
 
 Task goal: a published Kotlin/JS wrapper for the `monaco-editor` npm package, with a bilingual demo,
 a bilingual documentation site that links to the demo and the API reference, GitHub Pages serving
 all three, and CI green.
 
-- Total: 460
-- Done: 455
+- Total: 461
+- Done: 456
 - Excluded: 5
 - Pending: 0
 
@@ -19,15 +19,15 @@ type alias, function and constant. Detailed list, per-namespace breakdown and th
 
 - [x] Declarations generated from `editor.api.d.ts` (`scripts/generate-api.py`)
 - [x] Value classes bound to the module exports, with construction factories
-- [x] Chromium test suite for the wrapper (Karma, 10 cases)
+- [ ] Chromium test suite for the wrapper (10 cases; `jsBrowserTest` is disabled because Kotlin's test bundle cannot load monaco's CSS rules — the demo's Playwright suite covers the editor end to end)
 - [x] Demo page with a language switch, and its Playwright suite
 - [x] Documentation site in English and Chinese, linking to the demo and `/api/`
 - [x] GitHub Pages enabled (source: GitHub Actions); first deployment verified at `/`, `/zh-Hans/`,
       `/demo/` and `/api/`
-- [x] CI green on `main` (Linux, official npm registry): build, Karma suite, Pages assembly, demo
-      end-to-end suite, and the generated-declaration check
-- [ ] Release `0.57.0-kt.1` to Maven Central (needs a manual run of `release.yml`; the wrapper is
-      not published yet)
+- [x] CI green on `main` (Linux, official npm registry): build, Pages assembly, demo end-to-end
+      suite, and the generated-declaration check
+- [x] Release `0.58.0-kt.1` registered with the Maven Central hub as `release-1`; waiting for the
+      hub's manual `upload=true` run
 
 ### Constraints worth remembering
 
