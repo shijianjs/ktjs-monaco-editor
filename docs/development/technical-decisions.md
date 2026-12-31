@@ -96,7 +96,7 @@ unless it declares them.
 The wrapper cannot fix this: which loader runs is consumer configuration, and a library that
 injected its own rules would still not reach the consumer's build. So the repository keeps
 `webpack.config.d/monaco-css.js` — identical in the wrapper module and in the demo — and the
-documentation's [Getting started](../docs/guide/getting-started.md#bundler) hands the two rules to
+documentation's [Getting started](../src/jsMain/resources/docs/user-guide/getting-started.md#bundler) hands the two rules to
 consumers.
 
 The Kotlin/JS webpack plugin reads `webpack.config.d` from the **module** directory
